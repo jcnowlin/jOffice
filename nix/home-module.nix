@@ -32,7 +32,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = self.packages.${pkgs.system}.default;
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
       defaultText = lib.literalExpression "jOffice.packages.\${system}.default";
       description = "The jOffice package to install.";
     };
